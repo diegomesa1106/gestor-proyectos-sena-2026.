@@ -1,0 +1,5 @@
+#Entorno virtual
+entorno_virtual/
+
+#base de datos local
+db.sqlite3

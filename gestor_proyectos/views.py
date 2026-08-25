@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
 from django.http import HttpResponse
 from .models import Proyecto, Tarea
 
@@ -24,6 +25,7 @@ def nuevos_registros(request):
 
 def ver_proyecto(request, id):
     proyecto= Proyecto.objects.get(id=id)
+    print(proyecto.tareas)
     return render(request, 'detalle-proyecto.html', {'proyecto': proyecto})
     
 '''
@@ -78,8 +80,7 @@ def crear_tarea(request, proyecto_id):
     proyecto = Proyecto.objects.get(id= proyecto_id)
 
     if request.method == 'POST':
-        pass
-
+        titulo = request.POST.get('titulo')
     datos= {
         'proyecto': proyecto,
         'prioridad_choices': Tarea.PRIORIDAD_CHOICES,
@@ -87,3 +88,22 @@ def crear_tarea(request, proyecto_id):
     }
 
     return render(request, 'crear-tarea.html', datos)
+
+
+def avanzar_estado_tarea(request, id):
+    tarea = get_object_or_404(tarea, id=id)
+    if tarea.estado == "PENDIENTE":
+        tarea.estado = "EN_PROGRESO"
+        tarea.save()
+    elif tarea.estado == "EN_PROGRESO":
+        tarea.estado = "COMPLETADO"
+        tarea.save()
+
+    return redirect('ver_proyecto', id=tarea.proyecto.id)
+@require_POST
+def eliminar_tarea(request, id):
+    tarea = get_object_or_404(Tarea, id=id)
+
+    id_proyecto = tarea.proyecto.id
+    tarea.delete
+    return redirect('ver_proyecto',id=id_proyecto)

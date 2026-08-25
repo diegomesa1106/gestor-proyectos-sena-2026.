@@ -1,37 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear tarea</title>
+
+    <title>Crear tarea · Gestor de Proyectos</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    >
 </head>
-<body>
-    <h1>Agregar tarea a: <span>{{ proyecto.nombre }}</span></h1>
 
-    <form method="post">
-        {% csrf_token %}
-        <div class="space-y-1.5">
-            <label for="titulo">Titulo de la tarea</label>
-            <input type="text" name="titulo" id="titulo" placeholder="Ej.Diseñar base de datos" required>
-        </div>
-            <div class="space-y-1.5">
-            <label for="prioridad">Prioridad</label>
-            <select name="prioridad" id="prioridad">
-            {% for valor, etiqueda in prioridad_choices %}
-            <option value="{{ valor }}" {% if valor == 'MEDIA' %} selected {% endif %}>{{ etiqueda }}</option>
-            {% endfor %}
-            </select>
+<body class="min-h-screen bg-slate-100 font-sans antialiased">
+
+    <!-- Fondo -->
+    <div class="min-h-screen bg-gradient-to-br from-slate-100 via-white to-indigo-50/60">
+
+        <div class="w-full max-w-3xl mx-auto px-4 py-8 md:px-8 md:py-12">
+
+            <!-- CABECERA -->
+            <div class="flex items-center gap-4 mb-8">
+
+                <div
+                    class="flex items-center justify-center w-14 h-14 bg-indigo-600 rounded-2xl text-white shadow-lg shadow-indigo-200"
+                >
+                    <i class="fa-solid fa-list-check text-xl"></i>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">
+                        Gestor de Proyectos
+                    </span>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">
+                        Crear tarea
+                    </h1>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Agrega una nueva tarea al proyecto seleccionado
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- TARJETA DEL FORMULARIO -->
+            <div
+                class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden"
+            >
+
+                <!-- Barra superior -->
+                <div class="h-2 bg-gradient-to-r from-indigo-600 via-violet-500 to-indigo-400"></div>
+
+                <div class="p-6 md:p-8">
+
+                    <!-- PROYECTO -->
+                    <div
+                        class="flex items-center gap-4 p-4 mb-7 bg-indigo-50 rounded-2xl border border-indigo-100"
+                    >
+
+                        <div
+                            class="flex items-center justify-center w-11 h-11 bg-white rounded-xl text-indigo-600 border border-indigo-100 shadow-sm"
+                        >
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+
+                        <div class="min-w-0">
+
+                            <p class="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                                Proyecto
+                            </p>
+
+                            <p class="text-lg font-bold text-slate-700 truncate">
+                                {{ proyecto.nombre }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORMULARIO -->
+                    <form method="post" class="space-y-6">
+
+                        {% csrf_token %}
+
+
+                        <!-- TÍTULO -->
+                        <div class="space-y-2">
+
+                            <label
+                                for="titulo"
+                                class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+                            >
+                                <i class="fa-solid fa-heading text-indigo-500"></i>
+                                Título de la tarea
+                            </label>
+
+                            <input
+                                type="text"
+                                name="titulo"
+                                id="titulo"
+                                placeholder="Ej. Diseñar base de datos"
+                                required
+                                class="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 placeholder-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 hover:border-slate-300"
+                            >
+
+                            <p class="text-xs text-slate-400">
+                                Escribe un título claro y descriptivo para la tarea.
+                            </p>
+
+                        </div>
+
+
+                        <!-- GRID -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                            <!-- PRIORIDAD -->
+                            <div class="space-y-2">
+
+                                <label
+                                    for="prioridad"
+                                    class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+                                >
+                                    <i class="fa-solid fa-flag text-amber-500"></i>
+                                    Prioridad
+                                </label>
+
+                                <div class="relative">
+
+                                    <select
+                                        name="prioridad"
+                                        id="prioridad"
+                                        class="appearance-none w-full px-4 py-3.5 pr-10 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 outline-none cursor-pointer transition-all duration-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 hover:border-slate-300"
+                                    >
+
+                                        {% for valor, etiqueda in prioridad_choices %}
+
+                                        <option
+                                            value="{{ valor }}"
+                                            {% if valor == 'MEDIA' %}selected{% endif %}
+                                        >
+                                            {{ etiqueda }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <i
+                                        class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs"
+                                    ></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ESTADO -->
+                            <div class="space-y-2">
+
+                                <label
+                                    for="estado"
+                                    class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+                                >
+                                    <i class="fa-regular fa-circle-check text-emerald-500"></i>
+                                    Estado
+                                </label>
+
+                                <div class="relative">
+
+                                    <select
+                                        name="estado"
+                                        id="estado"
+                                        class="appearance-none w-full px-4 py-3.5 pr-10 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 outline-none cursor-pointer transition-all duration-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 hover:border-slate-300"
+                                    >
+
+                                        {% for valor, etiqueda in estado_choices %}
+
+                                        <option
+                                            value="{{ valor }}"
+                                            {% if valor == 'PENDIENTE' %}selected{% endif %}
+                                        >
+                                            {{ etiqueda }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <i
+                                        class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs"
+                                    ></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SEPARADOR -->
+                        <div class="border-t border-slate-100 pt-6"></div>
+
+
+                        <!-- BOTÓN -->
+                        <div class="flex justify-end">
+
+                            <button
+                                type="submit"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 shadow-md shadow-indigo-200"
+                            >
+                                <i class="fa-solid fa-check"></i>
+                                Guardar tarea
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+            <div class="flex items-center justify-center gap-2 mt-6 text-xs text-slate-400">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Completa los datos para registrar la nueva tarea.
+                </span>
+
+            </div>
+
         </div>
 
-        <div class="space-y-1.5">
-            <label for="estado">Estado</label>
-            <select name="estado" id="estado">
-            {% for valor, etiqueda in estado_choices %}
-            <option value="{{ valor }}" {% if valor == 'PENDIENTE' %} selected {% endif %}>{{ etiqueda }}</option>
-            {% endfor %}
-            </select>
-        </div>
-        <button type="submit">Guardar</button>
-    </form>
+    </div>
+
 </body>
-</html>                                            
+
+</html>
